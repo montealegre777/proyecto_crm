@@ -17,7 +17,7 @@
 /vendor/
 /node_modules/
 
-# Vercel
+# Artefactos de despliegue propios
 .vercel/
 
 # Temporales
@@ -25,5 +25,3 @@
 *.zip
 .DS_Store
 Thumbs.db
-
-/docs/CREDENCIALES_DE_PRUEBA.md

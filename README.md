@@ -7,21 +7,53 @@ Aplicación web académica desarrollada en PHP 8.2 (MVC propio), PDO, MariaDB 10
 - Paso 1: estructura MVC.
 - Paso 2: vistas para Administrador, Técnico y Cliente.
 - Paso 3: backend conectado a MariaDB, autenticación, permisos, CRUD, solicitudes, órdenes, diagnósticos, movimientos de inventario, facturación, pagos, notificaciones, mensajes y documentos privados.
-- Paso 4: despliegue de producción y Docker se documentará por separado.
+- Paso 4: despliegue en un dominio (hosting PHP + MySQL), sin contenedores.
+
+## Requisitos
+- PHP 8.2 con extensiones `pdo_mysql`, `fileinfo` y `openssl`.
+- MariaDB 10.4 o MySQL 8.
+- Apache con `mod_rewrite` (o Nginx equivalente).
 
 ## Instalación local en XAMPP
 1. Copia la carpeta `crm-mantenimiento` en `C:\xampp\htdocs\`.
 2. Copia `.env.example` como `.env` en la raíz del proyecto.
 3. Inicia Apache y MySQL desde XAMPP.
-4. En phpMyAdmin importa `database/schema.sql` y después `database/seed.sql`.
+4. En phpMyAdmin crea una base de datos llamada `crm_mantenimiento` (cotejamiento `utf8mb4_unicode_ci`), selecciónala e importa primero `database/schema.sql` y luego `database/seed.sql`.
 5. Verifica en `php.ini` que estén habilitadas las extensiones `pdo_mysql`, `fileinfo` y `openssl`; reinicia Apache después de modificarlo.
 6. Ajusta `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS` y `APP_URL` en `.env`.
 7. Abre `http://localhost/crm-mantenimiento/public/`.
 
-La raíz pública recomendada del servidor web es exclusivamente `public/`. No configures Apache para exponer `app/`, `database/`, `storage/` ni `docs/`.
+La raíz pública recomendada del servidor web es exclusivamente `public/`. No configures el servidor para exponer `app/`, `database/`, `storage/` ni `docs/`.
 
-## Usuarios de prueba
-Consulta `docs/CREDENCIALES_DE_PRUEBA.md`. Las contraseñas del seed son hashes Argon2id; no se almacenan contraseñas en texto plano.
+## Publicar en un dominio (sin Docker)
+El proyecto no requiere Docker ni Composer. Pasos para un hosting compartido (cPanel, Hostinger, etc.):
+
+1. Sube el proyecto por FTP/Gestor de archivos o con `git clone` (cPanel → *Git Version Control*).
+2. En cPanel crea el dominio/subdominio y define su **Document Root** en la carpeta `public/`. Si no puedes cambiar el docroot, accede vía `https://tudominio.com/public/` (el `.htaccess` raíz ya bloquea `app/`, `database/`, `storage/` y `docs/`).
+3. Selecciona **PHP 8.2** y activa `pdo_mysql`, `fileinfo` y `openssl`.
+4. Crea la base de datos MySQL y su usuario en cPanel. Importa `database/schema.sql` y luego `database/seed.sql` desde phpMyAdmin **con la base de datos seleccionada**.
+5. Crea el archivo `.env` directamente en el servidor (no lo subas a Git) con los datos reales:
+   ```
+   APP_NAME="CRM Mantenimiento"
+   APP_ENV=production
+   APP_DEBUG=false
+   APP_URL=https://tudominio.com
+   APP_TIMEZONE=America/Bogota
+
+   DB_HOST=localhost
+   DB_PORT=3306
+   DB_NAME=tu_usuario_crm
+   DB_USER=tu_usuario_crm
+   DB_PASS=tu_clave
+   DB_CHARSET=utf8mb4
+
+   SESSION_LIFETIME=30
+   MAIL_TO=soporte@tudominio.com
+   ```
+6. Da permisos de escritura a `storage/uploads` y `storage/logs`.
+7. Activa HTTPS (Let's Encrypt desde cPanel) y verifica el acceso.
+
+El archivo `.gitignore` ya excluye `.env`, subidas, logs, backups y archivos de Vercel, por lo que el repositorio se mantiene limpio y sin secretos. El `.env.example` sí se versiona como plantilla.
 
 ## Funcionalidades incluidas
 - Login por correo y contraseña, hash Argon2id, rehash al iniciar sesión, registro de intentos fallidos, límite temporal de intentos y expiración de sesión por inactividad.
@@ -30,6 +62,9 @@ Consulta `docs/CREDENCIALES_DE_PRUEBA.md`. Las contraseñas del seed son hashes 
 - Solicitud del cliente → creación/asignación administrativa de orden → diagnóstico técnico → consumo transaccional de repuestos → finalización → factura → pagos parciales/totales → consulta del cliente.
 - Historial de mantenimiento, notificaciones, mensajería y documentos guardados fuera de `public/`.
 - Listas CRUD genéricas con consultas preparadas, búsqueda y paginación; reportes transaccionales con listados de actividad.
+
+## Usuarios de prueba
+Consulta `docs/CREDENCIALES_DE_PRUEBA.md`. Las contraseñas del seed son hashes Argon2id; no se almacenan contraseñas en texto plano. Cámbialas antes de publicar.
 
 ## Rutas principales
 - Público: `/publico/index`, `/publico/servicios`, `/publico/nosotros`, `/publico/contacto`.
@@ -44,7 +79,6 @@ Consulta `docs/CREDENCIALES_DE_PRUEBA.md`. Las contraseñas del seed son hashes 
 - Configura un servicio de correo real para recuperación de contraseña y el formulario público.
 - Los archivos adjuntos se guardan en `storage/uploads`, no bajo el directorio público.
 - Haz copias de seguridad periódicas y prueba el proceso de restauración.
-- El frontend, autenticación y flujos han sido revisados estáticamente; la ejecución real de consultas requiere probarlo en XAMPP/MariaDB 10.4. Este entorno de generación no dispone de la extensión PHP `pdo_mysql` ni de un servidor MariaDB para ejecutar una prueba de integración real.
 
 ## Validación del Paso 3
-Consulta `docs/PASO_3_BACKEND.md` para conocer los flujos conectados, controles de acceso, configuración y limitaciones de validación. La integración SQL debe probarse en XAMPP con `pdo_mysql` habilitado; el entorno de generación no dispone de esa extensión ni de un servidor MariaDB.
+Consulta `docs/PASO_3_BACKEND.md` para conocer los flujos conectados, controles de acceso, configuración y limitaciones de validación. La integración SQL debe probarse con `pdo_mysql` habilitado y un servidor MariaDB/MySQL disponible.

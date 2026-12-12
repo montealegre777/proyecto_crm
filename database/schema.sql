@@ -1,12 +1,9 @@
 -- =============================================================
 -- CRM de mantenimiento de equipos electrónicos
 -- Esquema final corregido | PHP 8.2 + MariaDB 10.4
--- Importar este archivo en una instalación nueva.
+-- Instalación nueva: crea la base de datos (utf8mb4), selecciónala
+-- en phpMyAdmin y luego importa este archivo.
 -- =============================================================
-CREATE DATABASE IF NOT EXISTS crm_mantenimiento
-  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE crm_mantenimiento;
-
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 

@@ -48,7 +48,7 @@
 6. Configura SMTP o `mail()` en PHP para que recuperación de contraseña y contacto envíen correo fuera del modo de depuración.
 
 ## Limitaciones pendientes / alcance no validado
-- No se ejecutó una prueba real de integración contra MariaDB desde el entorno donde se generó este paquete: allí no están disponibles `pdo_mysql`, un servidor MariaDB ni Docker. Se revisó el código y la correspondencia de sus definiciones con el esquema, pero la ejecución SQL debe comprobarse en XAMPP.
+- No se ejecutó una prueba real de integración contra MariaDB desde el entorno donde se generó este paquete: allí no están disponibles `pdo_mysql` ni un servidor MariaDB. Se revisó el código y la correspondencia de sus definiciones con el esquema, pero la ejecución SQL debe comprobarse en XAMPP.
 - El entorno de generación usa PHP 8.4; el código se mantiene en sintaxis compatible con PHP 8.2, pero la prueba final debe ejecutarse con la versión de XAMPP del usuario.
 - Los reportes se calculan y muestran en pantalla; exportación PDF/Excel, 2FA y automatización de copias de seguridad quedan para una iteración posterior / Paso 4.
 - La mensajería implementa conversaciones y autorización de destinatarios, pero no incluye chat en tiempo real.

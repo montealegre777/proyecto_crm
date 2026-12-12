@@ -1,9 +1,8 @@
 -- =============================================================
 -- Datos demostrativos coherentes del CRM.
 -- Contraseñas: ver ../docs/CREDENCIALES_DE_PRUEBA.md
--- Importar después de database/schema.sql.
+-- Importar después de database/schema.sql, con la base de datos seleccionada.
 -- =============================================================
-USE crm_mantenimiento;
 SET NAMES utf8mb4;
 -- Seed pensado para una instalación nueva; ejecutar una sola vez.
 

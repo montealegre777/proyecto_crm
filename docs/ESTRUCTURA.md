@@ -24,7 +24,5 @@
 - `storage/logs/`: registros privados de la aplicación.
 - `storage/backups/`: copias privadas de seguridad.
 - `docs/`: diccionario, modelo, manuales y decisiones de arquitectura.
-- `Dockerfile`: definición de la imagen de PHP/Apache (se implementa en Paso 4).
-- `docker-compose.yml`: servicios de aplicación y base de datos (se implementa en Paso 4).
-- `.env.example`: plantilla de variables de entorno; crear `.env` local sin subirlo a Git.
+- `.env.example`: plantilla de variables de entorno; crear `.env` local/producción sin subirlo a Git.
 - `.gitignore`: excluye secretos, subidas y archivos generados.
