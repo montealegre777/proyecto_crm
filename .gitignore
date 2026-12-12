@@ -1,0 +1,29 @@
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Archivos privados
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# Logs y copias de seguridad
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/backups/*
+!/storage/backups/.gitkeep
+
+# Dependencias
+/vendor/
+/node_modules/
+
+# Vercel
+.vercel/
+
+# Temporales
+*.log
+*.zip
+.DS_Store
+Thumbs.db
+
+/docs/CREDENCIALES_DE_PRUEBA.md

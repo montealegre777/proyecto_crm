@@ -1,0 +1,1 @@
+<div class="error-state surface-card"><div class="error-code"><?= e($errorCode??'404') ?></div><h2><?= e($errorTitle??'Página no encontrada') ?></h2><p><?= e($errorMessage??'No encontramos la página que estás buscando.') ?></p><a class="btn btn-primary" href="<?= e(url($homeUrl??'publico/index')) ?>"><i class="bi bi-house me-1"></i>Volver al inicio</a></div>

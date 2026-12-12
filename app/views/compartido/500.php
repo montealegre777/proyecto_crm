@@ -1,0 +1,1 @@
+<?php $pageTitle='500 · Error del servidor'; $errorCode='500'; $errorTitle='Error del servidor'; $errorMessage='Ocurrió un problema inesperado. Intenta nuevamente más tarde.'; ob_start(); require __DIR__.'/error_content.php'; $content=ob_get_clean(); require dirname(__DIR__).'/layouts/publico.php'; ?>

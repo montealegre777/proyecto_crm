@@ -1,0 +1,30 @@
+# Guía de estructura del proyecto
+
+- `public/`: único directorio expuesto por Apache; contiene el punto de entrada y recursos públicos.
+- `public/assets/css/`: hojas de estilo globales, de autenticación y dashboards.
+- `public/assets/js/`: JavaScript del cliente para formularios, tablas, validaciones y gráficas.
+- `public/assets/img/`: logotipos e imágenes públicas.
+- `public/uploads/`: destino temporal de archivos cargados; debe restringirse y no versionarse.
+- `app/config/`: configuración de aplicación, conexión PDO y definición de rutas.
+- `app/core/`: componentes MVC y servicios centrales como Router, Controller, Model, Auth y CSRF.
+- `app/middleware/`: filtros de autenticación y autorización por rol.
+- `app/controllers/`: controladores que reciben solicitudes y coordinan modelos y vistas.
+- `app/models/`: acceso a datos y reglas de persistencia.
+- `app/helpers/`: funciones auxiliares de formato, validación y mensajes flash.
+- `app/views/layouts/`: plantillas maestras pública, autenticación y panel.
+- `app/views/partials/`: fragmentos reutilizables como navbar, sidebar, alertas y paginador.
+- `app/views/publico/`: páginas públicas informativas.
+- `app/views/auth/`: inicio de sesión y recuperación de cuenta.
+- `app/views/admin/`: vistas del administrador.
+- `app/views/tecnico/`: vistas del técnico.
+- `app/views/cliente/`: vistas del cliente.
+- `app/views/compartido/`: perfil, notificaciones, mensajes y páginas de error.
+- `database/migrations/`: cambios incrementales para bases ya existentes.
+- `database/`: esquema limpio y datos iniciales para una instalación nueva.
+- `storage/logs/`: registros privados de la aplicación.
+- `storage/backups/`: copias privadas de seguridad.
+- `docs/`: diccionario, modelo, manuales y decisiones de arquitectura.
+- `Dockerfile`: definición de la imagen de PHP/Apache (se implementa en Paso 4).
+- `docker-compose.yml`: servicios de aplicación y base de datos (se implementa en Paso 4).
+- `.env.example`: plantilla de variables de entorno; crear `.env` local sin subirlo a Git.
+- `.gitignore`: excluye secretos, subidas y archivos generados.

@@ -1,0 +1,1 @@
+<div class="table-footer"><span class="table-caption" data-table-caption>Mostrando registros</span><nav><ul class="pagination pagination-sm mb-0" data-pagination></ul></nav></div>

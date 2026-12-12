@@ -1,0 +1,1 @@
+<?php $currentRole='admin'; $currentView='compartido/perfil'; $pageTitle='Mi perfil'; $pageDescription='Consulta y actualiza tus datos personales.';  ob_start(); require dirname(__DIR__).'/compartido/perfil_content.php'; $content=ob_get_clean(); require dirname(__DIR__).'/layouts/panel.php'; ?>

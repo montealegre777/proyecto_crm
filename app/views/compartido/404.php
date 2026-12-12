@@ -1,0 +1,1 @@
+<?php $pageTitle='404 · Página no encontrada'; $errorCode='404'; $errorTitle='Página no encontrada'; $errorMessage='La dirección solicitada no está disponible.'; ob_start(); require __DIR__.'/error_content.php'; $content=ob_get_clean(); require dirname(__DIR__).'/layouts/publico.php'; ?>

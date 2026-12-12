@@ -1,0 +1,1 @@
+<?php $pageTitle='403 · Acceso denegado'; $errorCode='403'; $errorTitle='Acceso denegado'; $errorMessage='No tienes permisos para consultar este recurso.'; ob_start(); require __DIR__.'/error_content.php'; $content=ob_get_clean(); require dirname(__DIR__).'/layouts/publico.php'; ?>

@@ -1,0 +1,8 @@
+<div class="auth-heading"><span class="eyebrow">BIENVENIDO DE NUEVO</span><h2>Inicia sesión</h2><p>Ingresa tus credenciales para acceder al sistema.</p></div>
+<?php if(!empty($error)): ?><div class="alert alert-danger" role="alert"><?= e($error) ?></div><?php endif; ?>
+<form method="post" action="<?= e(url('auth/login')) ?>" class="needs-validation" novalidate><?= csrf_field() ?>
+  <div class="mb-3"><label class="form-label" for="correo_usu">Correo electrónico</label><input id="correo_usu" name="correo_usu" type="email" class="form-control form-control-lg" value="<?= e($_POST['correo_usu']??'') ?>" autocomplete="username" required><div class="invalid-feedback">Ingresa un correo válido.</div></div>
+  <div class="mb-2"><div class="d-flex justify-content-between"><label class="form-label" for="contra">Contraseña</label><a href="<?= e(url('auth/recuperar')) ?>">¿La olvidaste?</a></div><div class="password-field"><input id="contra" name="contra" type="password" class="form-control form-control-lg" autocomplete="current-password" required><button type="button" class="password-toggle" data-password-toggle aria-label="Mostrar contraseña"><i class="bi bi-eye"></i></button></div><div class="invalid-feedback">Ingresa tu contraseña.</div></div>
+  <div class="d-flex justify-content-between align-items-center my-4"><span class="text-muted small"><i class="bi bi-shield-lock me-1"></i>Acceso protegido</span></div>
+  <button class="btn btn-primary btn-lg w-100" type="submit">Iniciar sesión <i class="bi bi-arrow-right ms-1"></i></button>
+</form><div class="auth-separator"><span>¿No tienes una cuenta?</span></div><a class="btn btn-outline-secondary w-100" href="<?= e(url('auth/registro')) ?>">Crear una cuenta</a>
